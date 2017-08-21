@@ -4,6 +4,7 @@
 
 
 읽어야할 링크       
+[왜 테스트가 자주 실패할까?](http://minslovey.tistory.com/97)
 
 [Mockito를 이용한 MockTest](http://javacan.tistory.com/entry/MocktestUsingMockito)
 
