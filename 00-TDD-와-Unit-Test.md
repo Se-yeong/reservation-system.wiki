@@ -106,8 +106,9 @@ TDD의 목적은 말씀드린바와 같이 **높은 퀄리티의 Software**를 �
 #### 마무리     
 
 다음엔 TDD와 관련된 작은 프로젝트와 Mockito에 대해서 정리해보도록 하겠습니다.    
+        
+참고          
+[(1) TDD의 소개 - TDD의 장단점](http://www.hoons.net/Lecture/View/644)      
+[TDD란](http://nickjoit.tistory.com/18)        
 
-참고    
-[(1) TDD의 소개 - TDD의 장단점](http://www.hoons.net/Lecture/View/644)
-[TDD란](http://nickjoit.tistory.com/18)
 2017 - 08 -21        
