@@ -97,7 +97,9 @@ Mockito를 초기화하는 방법으로는 크게 2가지 방법이 존재합니
     }
 
 위와 같이 사용 할 수 있습니다.    
-위 Test는 모든 조건이 성립하기에, Test가 성공적으로 통과됩니다.     
+위 Test는 모든 조건이 성립하기에, Test가 성공적으로 통과됩니다.   
+
+>   verify()를 이용하여 Test의 성공여부를 알 수 있습니다.   
 
 
 #### When() , thenReturn() , thenThrow()     
@@ -143,21 +145,45 @@ Mockito를 초기화하는 방법으로는 크게 2가지 방법이 존재합니
 위와같은 상황에서 mockedList.get(0) 을 호출하면 "TT"를 return 합니다.       
 
 
-+ 순서도 지정해 줄수 있다고 하는데 .... 내일 .. 
-(2 부분은 내일 이어서 진행 .    )
+#### InOrder      
+
+InOrder라는 Class를 사용하면 함수들의 호출 순서까지도 검증할 수 있습니다.     
+
+	// mock 생성	    
+    List mockList = mock(List.class);
+	// method 호출
+    mockList.add("single");
+    mockList.add("mock");
+	// order 생성
+    InOrder inOrder = inOrder(mockList);
+	// 호출한 method의 순서대로 검증. 
+    inOrder.verify(mockList).add("single");
+    inOrder.verify(mockList).add("mock");
+
+위 Test는 문제 없이 작동되며, 만약 single과 mock 사용 순서가 바뀐다면 Test는 실패하게됩니다.       
+
+
+		List mockList = mock(List.class);
+        List mockList2 = mock(List.class);
+
+        mockList.add("multi");
+        mockList2.add("mock");
+
+        InOrder inOrder = inOrder(mockList, mockList2); 
+
+        inOrder.verify(mockList).add("multi");
+        inOrder.verify(mockList2).add("mock");     
+
+만약 2개 이상의 객체에 대해 함수 실행순서를 검증하고 싶다면 inOrder에 여러개의 인자를 넘기고 Test를 작동시키면 됩니다.       
+
+	public static InOrder inOrder(Object... mocks) 
+
+> inOrder 함수가 가변인자로 정의되어 있기에 여러개를 넣을 수 있습니다.  
+
+
 
 
 #### 참고         
 
 [Mockito 사용하기 1](http://bestalign.github.io/2016/07/08/intro-mockito-1/)         
 
-
-
-
-
-읽어야할 링크       
-[왜 테스트가 자주 실패할까?](http://minslovey.tistory.com/97)
-
-[Mockito를 이용한 MockTest](http://javacan.tistory.com/entry/MocktestUsingMockito)
-
-[Mock을 이용한 단위 테스트](http://egloos.zum.com/sakula99/v/2912503)
