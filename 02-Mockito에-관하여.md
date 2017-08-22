@@ -24,12 +24,6 @@ Mockito를 초기화하는 방법으로는 크게 2가지 방법이 존재합니
 		MockitoAnnotations.initMocks(this);        
 	}    
 
-추가적으로 Class 위에
-
-	@RunWith(MockitoJUnitRunner.class)
-
-해당 Annotation을 추가하면 initMocks()을 호출하지 않아도 사용할 수 있습니다.  
-
 > 함수를 이용한 초기화      
 
 위 같이 Annotation을 사용하지 않고도 Mockito에서 제공하는 함수로 초기화 할 수 있습니다.     
@@ -43,7 +37,7 @@ Mockito를 초기화하는 방법으로는 크게 2가지 방법이 존재합니
 
 위와같이 사용하면, 원하는 Method가 특정 조건으로 실행되었는지를 알 수 있습니다.  
 
-    
+**차이점이 있다면 기술해 둘것.**      
 
 ## Mockito 사용      
 
@@ -187,9 +181,73 @@ InOrder라는 Class를 사용하면 함수들의 호출 순서까지도 검증�
 > inOrder 함수가 가변인자로 정의되어 있기에 여러개를 넣을 수 있습니다.  
 
 
+#### Argument Matcher       
+
+Mockito는 함수에 인자를 줄때 사용할 수 있는 여러가지 Matcher를 제공합니다.    
+
+    when(list.get(anyInt())).thenReturn("int");
+    when(list.add(anyFloat())).thenReturn(true);
+	when(list.add(anyString())).thenReturn(true);
+
+    System.out.println(list.get(999)); // int
+    System.out.println(list.add(3.3)); // true
+	System.out.println(list.add("string")); // true
+
+    verify(list).get(anyInt());
+    verify(list).add(anyFloat());
+	verify(list).add(eq("strings"));
+
+anyInt(), anyFloat(), anyString(), eq()등의 Machter를 사용 할 수 있습니다.      
+eq(value)을 사용하면 특정 변수의 값으로 함수가 호출됬는지를 확인할 수 있습니다.       
+
+> 위 코드는 error을 뱉는데, anyFloat()가 호출되지 않아서 생기는 문제.    
+>  조금더 생각해 볼 것.    
+
+
+	개인적인 생각으론 list.add 함수를 2번 호출하기때문에 에러. 
+	Type을 읽어주진 못하는거 같음 .... (?)      
+      
+
+#### Chainning       
+
+
+    when(list.get(0)).thenReturn("int");
+    when(list.get(0)).thenReturn("String");
+
+    System.out.println(list.get(0));
+    System.out.println(list.get(0));
+
+    verify(list,times(2)).get(0);    
+
+위 코드의 실행 결과는 
+
+	String
+	String 
+
+입니다.     
+
+> 나중에 불러진 when(list.get(0)).thenReturn("String"); 가 "int"를 덮어 쓰기때문이죠.      
+
+만약 같은 함수가 호출 될떄마다 다른 값을 반환하고 싶은 경우 Chainning을 이용하면 됩니다.      
+
+    when(list.get(0)).thenReturn("int").thenReturn("String");
+
+    System.out.println(list.get(0));
+    System.out.println(list.get(0));     
+	// 결과 
+	int
+	String     
+
+	// 이렇게도 쓸 수 있습니다.    
+	when(list.get(0)).thenReturn("int","String");     
+
+만약 list.get(0)을 3번 이상 호출 한다면, 마지막으로 등록한 값("String")이 호출됩니다.       
+
 
 
 #### 참고         
 
-[Mockito 사용하기 1](http://bestalign.github.io/2016/07/08/intro-mockito-1/)         
+[Mockito 사용하기](http://bestalign.github.io/2016/07/08/intro-mockito-1/)         
+
+
 
