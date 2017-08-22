@@ -24,6 +24,12 @@ Mockito를 초기화하는 방법으로는 크게 2가지 방법이 존재합니
 		MockitoAnnotations.initMocks(this);        
 	}    
 
+추가적으로 Class 위에
+
+	@RunWith(MockitoJUnitRunner.class)
+
+해당 Annotation을 추가하면 initMocks()을 호출하지 않아도 사용할 수 있습니다.  
+
 > 함수를 이용한 초기화      
 
 위 같이 Annotation을 사용하지 않고도 Mockito에서 제공하는 함수로 초기화 할 수 있습니다.     
@@ -37,7 +43,7 @@ Mockito를 초기화하는 방법으로는 크게 2가지 방법이 존재합니
 
 위와같이 사용하면, 원하는 Method가 특정 조건으로 실행되었는지를 알 수 있습니다.  
 
-**차이점이 있다면 기술해 둘것.**      
+    
 
 ## Mockito 사용      
 
