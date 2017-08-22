@@ -376,10 +376,10 @@ NullPointerException, IndexOutofBoundsException 등 을 굳이 테스트 하는 
 
 ### 2. 덩치 큰 기반 클래스를 경계하라
 - JUnit 의 구조적 성능 저하 요인
-    리플렉션을 이용해 java.lang.Object에 닿을 때까지 전체 클래스 계층 구조를 훑으며 모든 @BeforeClass를 찾아낸후,
-    상위 클래스부터 시작하여 @BeforeClass 메서드를 차례로 실행한다.
-    마찬가지로 @Test 이전에 모든 @Before 메서드와 이후 모든 @After, @AfterClass 메서드를 찾아 실행한다.
-    계층이 깊어질수록 필요 없는 셋업과 티어다운의 수도 많아져 오래걸리게 된다. 
+     리플렉션을 이용해 java.lang.Object에 닿을 때까지 전체 클래스 계층 구조를 훑으며 모든 @BeforeClass를 찾아낸후,
+     상위 클래스부터 시작하여 @BeforeClass 메서드를 차례로 실행한다.
+     마찬가지로 @Test 이전에 모든 @Before 메서드와 이후 모든 @After, @AfterClass 메서드를 찾아 실행한다.
+     계층이 깊어질수록 필요 없는 셋업과 티어다운의 수도 많아져 오래걸리게 된다. 
 - 개선 방안: 상속보다는 컴포지션을 애용하라. 정적 임포트와 @Rule 기능을 사용.
 
 ### 3. 불필요한 셋업과 티어다운을 경계하라
