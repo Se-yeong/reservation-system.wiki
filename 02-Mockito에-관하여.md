@@ -56,7 +56,7 @@ Mockito를 초기화하는 방법으로는 크게 2가지 방법이 존재합니
         verify(mockedList).get(0);
     }    
 
-> Unit Test는 given -> when -> then 형식으로 진행 됩니다. [00 TDD 와 Unit Test](wiki/00-TDD-와-Unit-Test)를 참조해주세요.        
+> Unit Test는 given -> when -> then 형식으로 진행 됩니다. [00 TDD 와 Unit Test](00-TDD-와-Unit-Test)를 참조해주세요.        
 
 위 방식에서 verify(mockedList).method()를 실행 함으로 해당 함수가 호출 됬는지를 알 수 있습니다. when / then 에서 사용되는 add 및 get의 인자가 서로 다를 경우, test는 통과되지 못하며, 함수가 2번 이상 호출되도 통과하지 못합니다.      
 
