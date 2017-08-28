@@ -16,7 +16,7 @@ Spring Test를 도입하기 전, 개발흐름(?)은 다음과 같이 진행했�
 <br> 
 
 <center>
-	 ![before](https://github.com/Se-yeong/reservation-system/blob/D_missile/images/beforespring.jpg)
+	 ![before]('https://github.com/Se-yeong/reservation-system/blob/D_missile/images/beforespring.jpg')
 </center>
    
 코드를 작성하고, Server를 킵니다. 만약 url/dispatcher에 문제가 생기면 서버를 끄고 다시 코드를 수정합니다. 그후 다시 서버를 키는 사이클로 개발을 진행했습니다.    
